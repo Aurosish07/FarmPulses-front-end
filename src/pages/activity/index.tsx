@@ -7,58 +7,52 @@ import Swal from "sweetalert2";
 import DeleteModal from "@/components/DeleteModal/DeleteModal";
 import Table, { TableColumn } from "@/components/Table";
 
-import {
-  Trash2,
+import { Trash2,
   PlusCircle,
   Pencil,
-  Leaf,
-  Wheat,
-  FlaskConical,
-  Droplet,
-  Shield,
-  GitBranch,
-  Users,
-  Scissors,
-  Flower,
-  Circle,
   Tractor,
   Eye
 } from "lucide-react";
+import Image from "next/image";
 import Pagination from "@/components/Pagination";
 import DownloadExcel from "@/components/DownloadExcel";
 
-// ActivityIcon component remains the same
-const ActivityIcon = ({ activityType }: { activityType: string }) => {
-  let icon;
+const getActivityIconSrc = (activityType: string) => {
   switch (activityType) {
     case "Plantation":
-      icon = <Leaf className="w-5 h-5 text-green-700" />;
-      break;
+      return "/images/PLANTATION D1.svg";
     case "Harvest":
-      icon = <Wheat className="w-5 h-5 text-yellow-700" />;
-      break;
+      return "/images/HARVEST D3.svg";
     case "Nutrient Management":
-      icon = <FlaskConical className="w-5 h-5 text-orange-700" />;
-      break;
+      return "/images/Nutrient Management TUBE LEAF TEST D2.svg";
     case "Crop Protection":
-      icon = <Shield className="w-5 h-5 text-red-700" />;
-      break;
+      return "/images/Crop Protection.svg";
     case "Watering":
-      icon = <Droplet className="w-5 h-5 text-blue-700" />;
-      break;
+      return "/images/WATERING PLANTS D4.svg";
     case "Intercultural":
-      icon = <GitBranch className="w-5 h-5 text-purple-700" />;
-      break;
+      return "/images/INTERCULTURAL D3.svg";
     case "Training and Pruning":
-      icon = <Scissors className="w-5 h-5 text-gray-700" />;
-      break;
+      return "/images/INVENTORY D2.svg";
     case "Plant Propagation":
-      icon = <Flower className="w-5 h-5 text-pink-700" />;
-      break;
+      return "/images/PLANT PROPAGATION D2.svg";
+    case "Other":
+      return "/images/OTHERS D2.svg";
     default:
-      icon = <Circle className="w-5 h-5 text-gray-700" />;
+      return "";
   }
-  return <span title={activityType}>{icon}</span>;
+};
+
+const ActivityIcon = ({ activityType }: { activityType: string }) => {
+  const iconSrc = getActivityIconSrc(activityType);
+  // Custom size for Plant Propagation and Nutrient Management
+  const customSize = ["Plant Propagation", "Nutrient Management"].includes(activityType)
+    ? { width: 22, height: 22 }
+    : { width: 28, height: 28 };
+  return iconSrc ? (
+    <Image src={iconSrc} alt={activityType} {...customSize} title={activityType} style={{ objectFit: "contain" }} />
+  ) : (
+    <span title={activityType}></span>
+  );
 };
 
 export default function ActivityLog() {

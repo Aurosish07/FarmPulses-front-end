@@ -5,14 +5,46 @@ import { useRouter } from "next/router";
 import Layout from "@/components/Layout";
 import axios from "axios";
 import { useFarm } from "@/context/FarmContext";
-import { ArrowLeft, Calendar, Leaf, Package, User, MapPin, Hash, Droplet, Clock, FileText, Edit } from "lucide-react";
+import { ArrowLeft, Calendar, Package, User, MapPin, Hash, Droplet, Clock, FileText, Edit } from "lucide-react";
+import Image from "next/image";
 
-const InfoField = ({ label, value, icon: Icon }: { label: string; value: any; icon?: any }) => {
+const getActivityIconSrc = (activityType: string) => {
+  switch (activityType) {
+    case "Plantation":
+      return "/images/PLANTATION D1.svg";
+    case "Harvest":
+      return "/images/HARVEST D3.svg";
+    case "Nutrient Management":
+      return "/images/Nutrient Management TUBE LEAF TEST D2.svg";
+    case "Crop Protection":
+      return "/images/Crop Protection.svg";
+    case "Watering":
+      return "/images/WATERING PLANTS D4.svg";
+    case "Intercultural":
+      return "/images/INTERCULTURAL D3.svg";
+    case "Training and Pruning":
+      return "/images/INVENTORY D2.svg";
+    case "Plant Propagation":
+      return "/images/PLANT PROPAGATION D2.svg";
+    case "Other":
+      return "/images/OTHERS D2.svg";
+    default:
+      return "";
+  }
+};
+
+const InfoField = ({ label, value, icon, activityType }: { label: string; value: any; icon?: any; activityType?: string }) => {
   if (!value) return null;
+  // Consistent icon size for all activity types
+  const iconSize = { width: 20, height: 20 };
   return (
     <div>
       <label className="text-sm font-medium text-gray-500 flex items-center gap-1">
-        {Icon && <Icon className="w-4 h-4" />}
+        {activityType && getActivityIconSrc(activityType) ? (
+          <Image src={getActivityIconSrc(activityType)} alt={activityType} {...iconSize} style={{ objectFit: "contain" }} />
+        ) : icon ? (
+          icon && React.createElement(icon, { className: "w-4 h-4" })
+        ) : null}
         {label}
       </label>
       <p className="text-base text-gray-900 mt-1 font-medium">{value}</p>
@@ -105,7 +137,15 @@ export default function ActivityDetailPage() {
           <div className="bg-gradient-to-r from-green-600 to-green-700 px-6 py-8 sm:px-8">
             <div className="flex items-center gap-4">
               <div className="h-16 w-16 rounded-full bg-white flex items-center justify-center">
-                <Leaf className="h-8 w-8 text-green-600" />
+                {getActivityIconSrc(activity.activity_type) ? (
+                  <Image
+                    src={getActivityIconSrc(activity.activity_type)}
+                    alt={activity.activity_type}
+                    width={48}
+                    height={48}
+                    style={{ objectFit: "contain" }}
+                  />
+                ) : null}
               </div>
               <div>
                 <h1 className="text-2xl sm:text-3xl font-bold text-white">
@@ -126,20 +166,20 @@ export default function ActivityDetailPage() {
               <h2 className="text-lg font-semibold text-gray-800 mb-4">Activity Details</h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                 {/* Common fields */}
-                <InfoField label="Plant Name" value={activity.plant_name} icon={Leaf} />
-                <InfoField label="No. of Plants" value={activity.no_of_plants} icon={Hash} />
-                <InfoField label="Variety" value={activity.variety} icon={Package} />
-                <InfoField label="Vendor" value={activity.vendor} icon={User} />
-                <InfoField label="Planted By" value={activity.planted_by} icon={User} />
-                <InfoField label="External ID" value={activity.external_id} icon={Hash} />
-                <InfoField label="Plus Code" value={activity.plus_code} icon={MapPin} />
+                <InfoField label="Plant Name" value={activity.plant_name} activityType={activity.activity_type} />
+                <InfoField label="No. of Plants" value={activity.no_of_plants} activityType={activity.activity_type} />
+                <InfoField label="Variety" value={activity.variety} activityType={activity.activity_type} />
+                <InfoField label="Vendor" value={activity.vendor} activityType={activity.activity_type} />
+                <InfoField label="Planted By" value={activity.planted_by} activityType={activity.activity_type} />
+                <InfoField label="External ID" value={activity.external_id} activityType={activity.activity_type} />
+                <InfoField label="Plus Code" value={activity.plus_code} activityType={activity.activity_type} />
 
                 {/* Harvest fields */}
-                <InfoField label="Field Produce" value={activity.field_produce} icon={Package} />
-                <InfoField label="Quantity" value={activity.quantity ? `${activity.quantity} ${activity.unit || ''}` : null} icon={Hash} />
+                <InfoField label="Field Produce" value={activity.field_produce} activityType={activity.activity_type} />
+                <InfoField label="Quantity" value={activity.quantity ? `${activity.quantity} ${activity.unit || ''}` : null} activityType={activity.activity_type} />
 
                 {/* Nutrient Management fields */}
-                <InfoField label="Applied On" value={activity.applied_on} icon={Leaf} />
+                <InfoField label="Applied On" value={activity.applied_on} activityType={activity.activity_type} />
                 {activity.nutrient && Object.keys(activity.nutrient).length > 0 && (
                   <div className="lg:col-span-3">
                     <label className="text-sm font-medium text-gray-500 flex items-center gap-1 mb-2">
@@ -180,7 +220,7 @@ export default function ActivityDetailPage() {
                 )}
 
                 {/* Watering fields */}
-                <InfoField label="Area" value={activity.area} icon={MapPin} />
+                <InfoField label="Area" value={activity.area} activityType={activity.activity_type} />
 
                 {/* Intercultural fields */}
                 {activity.activity && Object.keys(activity.activity).length > 0 && (
@@ -203,13 +243,13 @@ export default function ActivityDetailPage() {
                 )}
 
                 {/* Training and Pruning fields */}
-                <InfoField label="Plant Area" value={activity.plant_area} icon={MapPin} />
+                <InfoField label="Plant Area" value={activity.plant_area} activityType={activity.activity_type} />
 
                 {/* Plant Propagation fields */}
-                <InfoField label="Type" value={activity.type} icon={Package} />
-                <InfoField label="Number" value={activity.number} icon={Hash} />
-                <InfoField label="Plant Name (Propagation)" value={activity.plant_name_propagation} icon={Leaf} />
-                <InfoField label="Plant Propagation Type" value={activity.plant_propagation_type} icon={Package} />
+                <InfoField label="Type" value={activity.type} activityType={activity.activity_type} />
+                <InfoField label="Number" value={activity.number} activityType={activity.activity_type} />
+                <InfoField label="Plant Name (Propagation)" value={activity.plant_name_propagation} activityType={activity.activity_type} />
+                <InfoField label="Plant Propagation Type" value={activity.plant_propagation_type} activityType={activity.activity_type} />
               </div>
             </div>
 

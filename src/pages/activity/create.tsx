@@ -16,52 +16,52 @@ import InterculturalActivity from "@/components/activities/InterculturalActivity
 import PlantPropagationActivity from "@/components/activities/PlantPropagationActivity";
 import OtherActivity from "@/components/activities/OtherActivity";
 import TrainingAndPruningActivity from "@/components/activities/TrainingAndPruningActivity";
-import {
-  Leaf,
-  Wheat,
-  FlaskConical,
-  Droplet,
-  Shield,
-  GitBranch,
-  Users,
-  Scissors,
-  Flower,
-  Circle,
-} from "lucide-react";
+import Image from "next/image";
 
 type FormData = Record<string, any>;
 
 const ActivityIcon = ({ activityType }: { activityType: string }) => {
-  let icon;
+  let iconSrc = "";
   switch (activityType) {
     case "Plantation":
-      icon = <Leaf className="w-5 h-5 text-green-700" />;
+      iconSrc = "/images/PLANTATION D1.svg";
       break;
     case "Harvest":
-      icon = <Wheat className="w-5 h-5 text-yellow-700" />;
+      iconSrc = "/images/HARVEST D3.svg";
       break;
     case "Nutrient Management":
-      icon = <FlaskConical className="w-5 h-5 text-orange-700" />;
+      iconSrc = "/images/Nutrient Management TUBE LEAF TEST D2.svg";
       break;
     case "Crop Protection":
-      icon = <Shield className="w-5 h-5 text-red-700" />;
+      iconSrc = "/images/Crop Protection.svg";
       break;
     case "Watering":
-      icon = <Droplet className="w-5 h-5 text-blue-700" />;
+      iconSrc = "/images/WATERING PLANTS D4.svg";
       break;
     case "Intercultural":
-      icon = <GitBranch className="w-5 h-5 text-purple-700" />;
+      iconSrc = "/images/INTERCULTURAL D3.svg";
       break;
     case "Training and Pruning":
-      icon = <Scissors className="w-5 h-5 text-gray-700" />;
+      iconSrc = "/images/INVENTORY D2.svg";
       break;
     case "Plant Propagation":
-      icon = <Flower className="w-5 h-5 text-pink-700" />;
+      iconSrc = "/images/PLANT PROPAGATION D2.svg";
+      break;
+    case "Other":
+      iconSrc = "/images/OTHERS D2.svg";
       break;
     default:
-      icon = <Circle className="w-5 h-5 text-gray-700" />;
+      iconSrc = "";
   }
-  return <span title={activityType}>{icon}</span>;
+  // Custom size for Plant Propagation and Nutrient Management
+  const customSize = ["Plant Propagation", "Nutrient Management"].includes(activityType)
+    ? { width: 22, height: 22 }
+    : { width: 28, height: 28 };
+  return iconSrc ? (
+    <Image src={iconSrc} alt={activityType} {...customSize} title={activityType} style={{ objectFit: "contain" }} />
+  ) : (
+    <span title={activityType}></span>
+  );
 };
 
 export default function CreateActivityPage() {
