@@ -74,17 +74,19 @@ const Login = () => {
   };
 
   return (
-    <div className="bg-[#dbefe5] h-screen flex items-center justify-center">
-      <div className="flex bg-white h-[90vh] w-[90%] rounded-4xl overflow-hidden">
-        <div className="w-1/2 flex flex-col justify-center items-center p-10 relative">
-        <Image
-          src="/images/shyam-vatika.png"
-          alt="Farm"
-          width={200}
-          height={50}
-          className="mb-2 absolute top-16"
-        />
-          <h1 className="text-3xl font-bold text-[#405349] py-5">
+    <div className="bg-[#dbefe5] min-h-screen flex items-center justify-center px-2">
+      <div className="flex flex-col md:flex-row bg-white md:h-[90vh] w-full max-w-4xl rounded-3xl overflow-hidden shadow-lg">
+        <div className="w-full md:w-1/2 flex flex-col justify-center items-center p-6 md:p-10 relative">
+        <div className="w-full flex justify-center md:block">
+          <Image
+            src="/images/shyam-vatika.png"
+            alt="Farm"
+            width={160}
+            height={40}
+            className="mb-2 md:absolute md:top-16"
+          />
+        </div>
+          <h1 className="text-2xl md:text-3xl font-bold text-[#405349] py-5 text-center md:text-left">
             Login to continue
           </h1>
           {errors.api && (
@@ -92,10 +94,10 @@ const Login = () => {
               {errors.api}
             </div>
           )}
-          <form className="w-80 space-y-4" onSubmit={handleSubmit}>
+          <form className="w-full max-w-xs space-y-4" onSubmit={handleSubmit}>
             <div className="relative">
               <label className="block text-gray-500 text-sm my-2">Email</label>
-              <div className="flex items-center border rounded-md border-green-600">
+              <div className="flex items-center border rounded-md border-green-600 bg-white">
                 <input
                   type="text"
                   name="email"
@@ -115,7 +117,7 @@ const Login = () => {
 
             <div className="relative">
               <label className="text-gray-500 text-sm my-2">Password</label>
-              <div className="flex items-center border rounded-md border-green-600">
+              <div className="flex items-center border rounded-md border-green-600 bg-white">
                 <input
                   type={showPassword ? "text" : "password"}
                   name="password"
@@ -140,7 +142,7 @@ const Login = () => {
               )}
             </div>
 
-            <div className="flex items-center justify-between text-sm text-gray-600">
+            <div className="flex flex-col md:flex-row items-center justify-between text-sm text-gray-600 gap-2 md:gap-0">
               <label className="flex items-center gap-2 cursor-pointer">
                 <input
                   type="checkbox"
@@ -181,7 +183,7 @@ const Login = () => {
             </div>
             <button
               type="submit"
-              className="w-full p-3 bg-green-600 text-white rounded-md hover:bg-green-700 flex items-center justify-center gap-2"
+              className="w-full p-3 bg-green-600 text-white rounded-md hover:bg-green-700 flex items-center justify-center gap-2 transition-colors duration-200"
             >
               Login
             </button>
@@ -198,19 +200,19 @@ const Login = () => {
           </form>
         </div>
 
-        <div className="w-1/2 flex flex-col justify-center items-center bg-[#405349] text-white p-8">
+        <div className="w-full md:w-1/2 flex flex-col justify-center items-center bg-[#405349] text-white p-6 md:p-8">
           <Image
             src="/images/farm-graphics.png"
             alt="Farm"
-            width={350}
-            height={350}
-            className="mb-6"
+            width={220}
+            height={220}
+            className="mb-4 md:mb-6"
           />
           <div className="text-center">
-            <h2 className="text-3xl font-semibold">
+            <h2 className="text-xl md:text-3xl font-semibold">
               Welcome to Shyam Gayatri Vatika
             </h2>
-            <p className="text-sm mt-2 text-gray-300">
+            <p className="text-xs md:text-sm mt-2 text-gray-300">
               Manage your farm activities efficiently and track your progress.
             </p>
           </div>
