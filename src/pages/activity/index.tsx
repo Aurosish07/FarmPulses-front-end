@@ -24,15 +24,15 @@ const getActivityIconSrc = (activityType: string) => {
     case "Harvest":
       return "/images/HARVEST D3.svg";
     case "Nutrient Management":
-      return "/images/Nutrient Management TUBE LEAF TEST D2.svg";
+      return "/images/Nutrient Management TUBE LEAF TEST D3.svg";
     case "Crop Protection":
       return "/images/Crop Protection.svg";
     case "Watering":
-      return "/images/WATERING PLANTS D4.svg";
+      return "/images/WATERING PLANTS D5.svg";
     case "Intercultural":
-      return "/images/INTERCULTURAL D3.svg";
-    case "Training and Pruning":
-      return "/images/INVENTORY D2.svg";
+      return "/images/INTERDCULTURAL D3.svg";
+      case "Training and Pruning":
+        return "/images/output.svg";
     case "Plant Propagation":
       return "/images/PLANT PROPAGATION D2.svg";
     case "Other":
@@ -44,12 +44,10 @@ const getActivityIconSrc = (activityType: string) => {
 
 const ActivityIcon = ({ activityType }: { activityType: string }) => {
   const iconSrc = getActivityIconSrc(activityType);
-  // Custom size for Plant Propagation and Nutrient Management
-  const customSize = ["Plant Propagation", "Nutrient Management"].includes(activityType)
-    ? { width: 22, height: 22 }
-    : { width: 28, height: 28 };
   return iconSrc ? (
-    <Image src={iconSrc} alt={activityType} {...customSize} title={activityType} style={{ objectFit: "contain" }} />
+    <span className="inline-flex items-center justify-center" style={{ width: 46, height: 46, flexShrink: 0 }}>
+      <Image src={iconSrc} alt={activityType} width={46} height={46} title={activityType} style={{ objectFit: "contain", width: 46, height: 46 }} />
+    </span>
   ) : (
     <span title={activityType}></span>
   );
@@ -306,8 +304,7 @@ export default function ActivityLog() {
       <div className="p-2 sm:p-4 md:p-6">
         <div className="flex flex-col gap-4 mb-6">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-            <h1 className="text-2xl md:text-3xl font-bold text-gray-800 flex items-center gap-3">
-              <Tractor className="text-green-600 w-6 h-6 md:w-7 md:h-7" />
+            <h1 className="text-2xl md:text-3xl font-bold text-gray-800">
               Activity List
             </h1>
             <div className="flex flex-col sm:flex-row gap-2 sm:gap-3">

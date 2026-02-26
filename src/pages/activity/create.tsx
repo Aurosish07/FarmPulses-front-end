@@ -30,20 +30,20 @@ const ActivityIcon = ({ activityType }: { activityType: string }) => {
       iconSrc = "/images/HARVEST D3.svg";
       break;
     case "Nutrient Management":
-      iconSrc = "/images/Nutrient Management TUBE LEAF TEST D2.svg";
+      iconSrc = "/images/Nutrient Management TUBE LEAF TEST D3.svg";
       break;
     case "Crop Protection":
       iconSrc = "/images/Crop Protection.svg";
       break;
     case "Watering":
-      iconSrc = "/images/WATERING PLANTS D4.svg";
+      iconSrc = "/images/WATERING PLANTS D5.svg";
       break;
     case "Intercultural":
-      iconSrc = "/images/INTERCULTURAL D3.svg";
+      iconSrc = "/images/INTERDCULTURAL D3.svg";
       break;
-    case "Training and Pruning":
-      iconSrc = "/images/INVENTORY D2.svg";
-      break;
+      case "Training and Pruning":
+        iconSrc = "/images/output.svg";
+        break;
     case "Plant Propagation":
       iconSrc = "/images/PLANT PROPAGATION D2.svg";
       break;
@@ -53,12 +53,10 @@ const ActivityIcon = ({ activityType }: { activityType: string }) => {
     default:
       iconSrc = "";
   }
-  // Custom size for Plant Propagation and Nutrient Management
-  const customSize = ["Plant Propagation", "Nutrient Management"].includes(activityType)
-    ? { width: 22, height: 22 }
-    : { width: 28, height: 28 };
   return iconSrc ? (
-    <Image src={iconSrc} alt={activityType} {...customSize} title={activityType} style={{ objectFit: "contain" }} />
+    <span className="inline-flex items-center justify-center" style={{ width: 46, height: 46, flexShrink: 0 }}>
+      <Image src={iconSrc} alt={activityType} width={46} height={46} title={activityType} style={{ objectFit: "contain", width: 46, height: 46 }} />
+    </span>
   ) : (
     <span title={activityType}></span>
   );

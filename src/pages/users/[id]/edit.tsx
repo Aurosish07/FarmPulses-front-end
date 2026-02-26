@@ -37,6 +37,9 @@ const UserEdit = () => {
     const [loading, setLoading] = useState(true);
     const [submitting, setSubmitting] = useState(false);
     const [validationMessages, setValidationMessages] = useState<React.ReactNode[]>([]);
+    const [countries, setCountries] = useState<any[]>([]);
+    const [states, setStates] = useState<any[]>([]);
+    const [loadingStates, setLoadingStates] = useState(false);
     const router = useRouter();
     const params = useParams();
     const { id } = params;
@@ -89,14 +92,53 @@ const UserEdit = () => {
         }
     }, [validationMessages]);
 
+    // Load countries from country-state-city package
+    useEffect(() => {
+        const loadCountries = async () => {
+            try {
+                const { Country } = await import('country-state-city');
+                const allCountries = Country.getAllCountries();
+                setCountries(allCountries);
+            } catch (error) {
+                console.error("Failed to load countries:", error);
+            }
+        };
+        loadCountries();
+    }, []);
+
+    // Load states when country changes
+    useEffect(() => {
+        const loadStates = async () => {
+            if (!formData.country || countries.length === 0) return;
+            setLoadingStates(true);
+            try {
+                const { State } = await import('country-state-city');
+                const selectedCountry = countries.find((c: any) => c.name === formData.country);
+                if (selectedCountry) {
+                    const countryStates = State.getStatesOfCountry(selectedCountry.isoCode);
+                    setStates(countryStates);
+                } else {
+                    setStates([]);
+                }
+            } catch (error) {
+                console.error("Failed to load states:", error);
+                setStates([]);
+            } finally {
+                setLoadingStates(false);
+            }
+        };
+        loadStates();
+    }, [formData.country, countries]);
+
     const handleChange = (
         e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
     ) => {
         const { name, value } = e.target;
-        setFormData((prevData: any) => ({
-            ...prevData,
-            [name]: value
-        }));
+        if (name === "country") {
+            setFormData((prevData: any) => ({ ...prevData, country: value, state: "" }));
+        } else {
+            setFormData((prevData: any) => ({ ...prevData, [name]: value }));
+        }
 
         if (validationMessages.length > 0) {
             setValidationMessages([]);
@@ -533,27 +575,37 @@ const UserEdit = () => {
                                     <label className="block text-sm font-semibold text-gray-700 mb-1">
                                         State <span className="text-red-500">*</span>
                                     </label>
-                                    <input
-                                        type="text"
+                                    <select
                                         name="state"
                                         value={formData.state || ""}
                                         onChange={handleChange}
-                                        placeholder="Enter state"
-                                        className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent"
-                                    />
+                                        disabled={loadingStates || states.length === 0}
+                                        className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent bg-white disabled:bg-gray-100 disabled:text-gray-400"
+                                    >
+                                        <option value="">
+                                            {loadingStates ? "Loading states..." : states.length === 0 ? "No states available" : "Select state"}
+                                        </option>
+                                        {states.map((s: any) => (
+                                            <option key={s.isoCode} value={s.name}>{s.name}</option>
+                                        ))}
+                                    </select>
                                 </div>
 
                                 <div>
                                     <label className="block text-sm font-semibold text-gray-700 mb-1">
                                         Country <span className="text-red-500">*</span>
                                     </label>
-                                    <input
-                                        type="text"
+                                    <select
                                         name="country"
                                         value={formData.country || ""}
                                         onChange={handleChange}
-                                        className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent"
-                                    />
+                                        className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent bg-white"
+                                    >
+                                        <option value="">Select country</option>
+                                        {countries.map((c: any) => (
+                                            <option key={c.isoCode} value={c.name}>{c.flag} {c.name}</option>
+                                        ))}
+                                    </select>
                                 </div>
                             </div>
 

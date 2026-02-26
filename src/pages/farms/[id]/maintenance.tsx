@@ -44,10 +44,10 @@ const FarmMaintenance = () => {
   const [activeTab, setActiveTab] = useState<string>('summary'); // 'summary' or 'history'
 
   const maintenanceTypes = [
-    { value: 'borewell', label: 'Borewell', icon: (props: any) => <Image src="/images/WATER TANK D1.svg" alt="Borewell" width={28} height={28} {...props} /> },
+     { value: 'borewell', label: 'Borewell', icon: (props: any) => <Image src="/images/BOREWELL D1.svg" alt="Borewell" width={28} height={28} {...props} /> },
     { value: 'cctv', label: 'CCTV', icon: (props: any) => <Image src="/images/CCTV D1.svg" alt="CCTV" width={28} height={28} {...props} /> },
     { value: 'electricity', label: 'Electricity', icon: (props: any) => <Image src="/images/ELECTRICITY D1.svg" alt="Electricity" width={28} height={28} {...props} /> },
-    { value: 'water_tank', label: 'Water Tank', icon: (props: any) => <Image src="/images/WATER TANK D1.svg" alt="Water Tank" width={28} height={28} {...props} /> },
+    { value: 'water_tank', label: 'Water Tank', icon: (props: any) => <Image src="/images/WATER TANK D2(1).svg" alt="Water Tank" width={28} height={28} {...props} /> },
   ].sort((a, b) => a.label.localeCompare(b.label)); // Alphabetical order
 
   // Calculate initial next due date for default type (borewell)
@@ -277,9 +277,8 @@ const FarmMaintenance = () => {
             </button>
             <div>
               <h1 className="text-2xl md:text-3xl font-bold text-gray-800">
-                Maintenance Records
+                Maintenance Records - {farmName}
               </h1>
-              <p className="text-sm text-gray-600 mt-1">{farmName}</p>
             </div>
           </div>
           {/* Remove global Add Maintenance button */}
@@ -393,7 +392,7 @@ const FarmMaintenance = () => {
                     <div>
                       <h3 className={`text-xs font-semibold mb-2 flex items-center gap-1.5 ${colors.text}`}>
                         <CheckCircle className="w-3.5 h-3.5" />
-                        {type.value === 'electricity' ? 'Last Payment' : 'Last Maintenance'}
+                        {['electricity', 'cctv'].includes(type.value) ? 'Last Payment' : 'Last Maintenance'}
                       </h3>
                       {data?.last_maintenance ? (
                         <div className="bg-white/90 backdrop-blur-sm rounded-xl p-3 text-xs shadow-sm">
@@ -468,15 +467,14 @@ const FarmMaintenance = () => {
                 <thead className="bg-gradient-to-r from-green-600 to-green-700 text-white">
                   <tr>
                     <th className="px-6 py-4 text-left text-sm font-semibold">Type</th>
-                    <th className="px-6 py-4 text-left text-sm font-semibold">Last Maintenance Date</th>
+                    <th className="px-6 py-4 text-left text-sm font-semibold">Last Maintenance/Payment Date</th>
                     <th className="px-6 py-4 text-left text-sm font-semibold">Next Due On</th>
-                    <th className="px-6 py-4 text-left text-sm font-semibold">Description</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-gray-100">
                   {allRecords.length === 0 ? (
                     <tr>
-                      <td colSpan={4} className="px-6 py-12 text-center">
+                      <td colSpan={3} className="px-6 py-12 text-center">
                         <div className="flex flex-col items-center gap-3">
                           <div className="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center">
                             <Wrench className="w-8 h-8 text-gray-400" />
@@ -537,17 +535,6 @@ const FarmMaintenance = () => {
                               <span className="text-xs text-gray-400 italic">Not scheduled</span>
                             )}
                           </td>
-                          <td className="px-6 py-4">
-                            <p className="text-sm text-gray-600 max-w-md">
-                              {record.description || <span className="text-gray-400 italic">No description</span>}
-                            </p>
-                            {record.vendor && (
-                              <p className="text-xs text-gray-500 mt-1">
-                                Vendor: {record.vendor}
-                                {record.vendor_contact && ` • ${record.vendor_contact}`}
-                              </p>
-                            )}
-                          </td>
                         </tr>
                       );
                     })
@@ -564,7 +551,7 @@ const FarmMaintenance = () => {
             <div className="bg-white rounded-xl max-w-3xl w-full max-h-[95vh] flex flex-col">
               {/* Modal Header */}
               <div className="bg-white border-b border-gray-200 px-6 py-4 rounded-t-xl">
-                <h2 className="text-2xl font-bold text-gray-800">Add Maintenance Record – {farmName}</h2>
+                <h2 className="text-2xl font-bold text-gray-800">{['electricity', 'cctv'].includes(selectedType) ? 'Add Payment Record' : 'Add Maintenance Record'} – {farmName}</h2>
                 <p className="text-sm text-gray-600 mt-1">{selectedType ? maintenanceTypes.find(t => t.value === selectedType)?.label : ''}</p>
               </div>
 
@@ -594,7 +581,7 @@ const FarmMaintenance = () => {
                 <div className="grid grid-cols-2 gap-4">
                   <div>
                     <label className="block text-sm font-semibold text-gray-700 mb-1.5">
-                      Maintenance/Payment Date <span className="text-red-500">*</span>
+                      {['electricity', 'cctv'].includes(selectedType) ? 'Payment Date' : 'Maintenance Date'} <span className="text-red-500">*</span>
                     </label>
                     <input
                       type="date"

@@ -193,13 +193,17 @@ const EditFarm = () => {
       console.error("Error updating farm:", error);
       if (error.response?.data) {
         const errors: React.ReactNode[] = [];
-        Object.entries(error.response.data).forEach(([field, messages]: [string, any]) => {
-          if (Array.isArray(messages)) {
-            messages.forEach((msg) => errors.push(<><strong>{field}</strong>: {msg}</>));
-          } else {
-            errors.push(<><strong>{field}</strong>: {messages}</>);
-          }
-        });
+        if (error.response.data.error) {
+          errors.push(<>{error.response.data.error}</>);
+        } else {
+          Object.entries(error.response.data).forEach(([field, messages]: [string, any]) => {
+            if (Array.isArray(messages)) {
+              messages.forEach((msg) => errors.push(<><strong>{field}</strong>: {msg}</>));
+            } else {
+              errors.push(<><strong>{field}</strong>: {messages}</>);
+            }
+          });
+        }
         setValidationMessages(errors);
       } else {
         setValidationMessages([<>{error.message || "Failed to update farm"}</>]);

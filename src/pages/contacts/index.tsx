@@ -282,8 +282,7 @@ const Contacts = () => {
     <Layout title="Contacts">
       <div className="p-2 sm:p-4 md:p-6">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
-          <h1 className="text-2xl md:text-3xl font-bold text-gray-800 flex items-center gap-2 sm:gap-3">
-            <Users className="text-green-600 w-6 h-6 sm:w-7 sm:h-7" />
+          <h1 className="text-2xl md:text-3xl font-bold text-gray-800">
             Contact List
           </h1>
           <div className="flex flex-col sm:flex-row gap-2 sm:gap-3">

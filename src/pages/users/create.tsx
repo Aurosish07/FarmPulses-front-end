@@ -48,18 +48,87 @@ const CreateUser = () => {
 
   const [loading, setLoading] = useState(false);
   const [validationMessages, setValidationMessages] = useState<React.ReactNode[]>([]);
+  const [dobValidation, setDobValidation] = useState<{ valid: boolean; message: string } | null>(null);
+  const [countries, setCountries] = useState<any[]>([]);
+  const [states, setStates] = useState<any[]>([]);
+  const [loadingStates, setLoadingStates] = useState(false);
   const router = useRouter();
   const topRef = useRef<HTMLDivElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const API_URL = process.env.NEXT_PUBLIC_API_URL || "";
 
-  // Check for saved draft on mount
+  // Check for saved draft on mount and fetch farm data
   useEffect(() => {
     const savedDraft = localStorage.getItem(STORAGE_KEY);
     if (savedDraft) {
       setShowDraftModal(true);
     }
+
+    // Fetch farm data to auto-fill country and state
+    const fetchFarmData = async () => {
+      try {
+        const token = localStorage.getItem("authToken");
+        if (!token) return;
+
+        const response = await axios.get(`${API_URL}/farms/`, {
+          headers: { Authorization: `Bearer ${token}` },
+          params: { page_size: 1 } // Get first farm
+        });
+
+        const farms = response.data.results || response.data.farms || [];
+        if (farms.length > 0) {
+          const farmData = farms[0];
+          setFormData((prev: any) => ({
+            ...prev,
+            country: farmData.country || "India",
+            state: farmData.state || "",
+          }));
+        }
+      } catch (error) {
+        console.error("Error fetching farm data:", error);
+      }
+    };
+
+    fetchFarmData();
   }, []);
+
+  // Load countries from country-state-city package
+  useEffect(() => {
+    const loadCountries = async () => {
+      try {
+        const { Country } = await import('country-state-city');
+        const allCountries = Country.getAllCountries();
+        setCountries(allCountries);
+      } catch (error) {
+        console.error("Failed to load countries:", error);
+      }
+    };
+    loadCountries();
+  }, []);
+
+  // Load states when country changes
+  useEffect(() => {
+    const loadStates = async () => {
+      if (!formData.country || countries.length === 0) return;
+      setLoadingStates(true);
+      try {
+        const { State } = await import('country-state-city');
+        const selectedCountry = countries.find((c: any) => c.name === formData.country);
+        if (selectedCountry) {
+          const countryStates = State.getStatesOfCountry(selectedCountry.isoCode);
+          setStates(countryStates);
+        } else {
+          setStates([]);
+        }
+      } catch (error) {
+        console.error("Failed to load states:", error);
+        setStates([]);
+      } finally {
+        setLoadingStates(false);
+      }
+    };
+    loadStates();
+  }, [formData.country, countries]);
 
   // Save draft
   useEffect(() => {
@@ -94,10 +163,48 @@ const CreateUser = () => {
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
-    setFormData((prev: any) => ({ ...prev, [name]: value }));
+
+    if (name === "country") {
+      setFormData((prev: any) => ({ ...prev, country: value, state: "" }));
+    } else {
+      setFormData((prev: any) => ({ ...prev, [name]: value }));
+    }
+
+    // Real-time DOB validation
+    if (name === "dob" && value) {
+      const validation = validateDOB(value);
+      setDobValidation(validation);
+    } else if (name === "dob") {
+      setDobValidation(null);
+    }
 
     if (validationMessages.length > 0) {
       setValidationMessages([]);
+    }
+  };
+
+  const validateDOB = (dob: string): { valid: boolean; message: string } => {
+    const today = new Date();
+    const birthDate = new Date(dob);
+
+    // Check if date is in the future
+    if (birthDate > today) {
+      return { valid: false, message: "Date of birth cannot be in the future" };
+    }
+
+    // Check age
+    const age = today.getFullYear() - birthDate.getFullYear();
+    const monthDiff = today.getMonth() - birthDate.getMonth();
+
+    const isAtLeast18 =
+      monthDiff > 0 || (monthDiff === 0 && today.getDate() >= birthDate.getDate())
+        ? age >= 18
+        : age - 1 >= 18;
+
+    if (isAtLeast18) {
+      return { valid: true, message: "✓ Valid age" };
+    } else {
+      return { valid: false, message: "Must be at least 18 years old" };
     }
   };
 
@@ -248,11 +355,20 @@ const CreateUser = () => {
         router.push("/users");
       }, 1500);
     } catch (error: any) {
-      console.error("Error creating user:", error);
-      const errorMsg = error.response?.data?.error || "Failed to create user";
-      setValidationMessages([<>{errorMsg}</>]);
-      if (topRef.current) {
-        topRef.current.scrollIntoView({ behavior: "smooth", block: "start" });
+      // Prevent React dev error overlay from showing
+      if (error.response?.data?.error) {
+        const errorMsg = error.response.data.error;
+        setValidationMessages([<>{errorMsg}</>]);
+        if (topRef.current) {
+          topRef.current.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      } else {
+        // Handle other errors gracefully
+        const errorMsg = error.message || "Failed to create user";
+        setValidationMessages([<>{errorMsg}</>]);
+        if (topRef.current) {
+          topRef.current.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
       }
     } finally {
       setLoading(false);
@@ -387,7 +503,7 @@ const CreateUser = () => {
 
                 <div>
                   <label className="block text-sm font-semibold text-gray-700 mb-1">
-                    Date of Birth <span className="text-red-500">*</span> <span className="text-xs text-gray-500">(Must be 18+)</span>
+                    Date of Birth <span className="text-red-500">*</span>
                   </label>
                   <input
                     type="date"
@@ -397,6 +513,15 @@ const CreateUser = () => {
                     max={new Date().toISOString().split("T")[0]}
                     className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent"
                   />
+                  {dobValidation && (
+                    <p
+                      className={`text-xs mt-1 font-medium ${
+                        dobValidation.valid ? "text-green-600" : "text-red-600"
+                      }`}
+                    >
+                      {dobValidation.message}
+                    </p>
+                  )}
                 </div>
 
                 <div>
@@ -521,27 +646,37 @@ const CreateUser = () => {
                   <label className="block text-sm font-semibold text-gray-700 mb-1">
                     State <span className="text-red-500">*</span>
                   </label>
-                  <input
-                    type="text"
+                  <select
                     name="state"
                     value={formData.state}
                     onChange={handleChange}
-                    placeholder="Enter state"
-                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent"
-                  />
+                    disabled={loadingStates || states.length === 0}
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent bg-white disabled:bg-gray-100 disabled:text-gray-400"
+                  >
+                    <option value="">
+                      {loadingStates ? "Loading states..." : states.length === 0 ? "No states available" : "Select state"}
+                    </option>
+                    {states.map((s: any) => (
+                      <option key={s.isoCode} value={s.name}>{s.name}</option>
+                    ))}
+                  </select>
                 </div>
 
                 <div>
                   <label className="block text-sm font-semibold text-gray-700 mb-1">
                     Country <span className="text-red-500">*</span>
                   </label>
-                  <input
-                    type="text"
+                  <select
                     name="country"
                     value={formData.country}
                     onChange={handleChange}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent"
-                  />
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent bg-white"
+                  >
+                    <option value="">Select country</option>
+                    {countries.map((c: any) => (
+                      <option key={c.isoCode} value={c.name}>{c.flag} {c.name}</option>
+                    ))}
+                  </select>
                 </div>
               </div>
 

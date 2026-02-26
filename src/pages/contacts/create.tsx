@@ -183,7 +183,10 @@ const CreateContactPage = () => {
   const formatErrorMessage = (message: string) => {
     const parts = message.split(" ");
     if (parts.length > 0) {
-      if (message.includes("First name")) {
+      // Highlight 'Email' in the specific error message
+      if (message === "Please enter a valid Email") {
+        return <>Please enter a valid <strong>Email</strong></>;
+      } else if (message.includes("First name")) {
         return <><strong>First name</strong> {message.replace("First name", "")}</>;
       } else if (message.includes("Last name")) {
         return <><strong>Last name</strong> {message.replace("Last name", "")}</>;
@@ -255,38 +258,38 @@ const CreateContactPage = () => {
     if (!email) return errors;
 
     if (email.includes(" ")) {
-      errors.push("Please enter a valid Email address");
+      errors.push("Please enter a valid Email");
     }
 
     const atCount = (email.match(/@/g) || []).length;
     if (atCount !== 1) {
-      errors.push("Please enter a valid Email address");
+      errors.push("Please enter a valid Email");
     }
 
     const beforeAt = email.split("@")[0];
     if (!beforeAt || beforeAt.length === 0) {
-      errors.push("Please enter a valid Email address");
+      errors.push("Please enter a valid Email");
     }
 
     const afterAt = email.split("@")[1];
     if (afterAt) {
       const dotCount = (afterAt.match(/\./g) || []).length;
       if (dotCount !== 1) {
-        errors.push("Please enter a valid Email address");
+        errors.push("Please enter a valid Email");
       }
 
       if (afterAt.length === 0) {
-        errors.push("Please enter a valid Email address");
+        errors.push("Please enter a valid Email");
       }
 
       const afterDot = afterAt.split(".")[1];
       if (!afterDot || afterDot.length === 0) {
-        errors.push("Please enter a valid Email address");
+        errors.push("Please enter a valid Email");
       }
     }
 
     if (errors.length === 0 && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      errors.push("Please enter a valid Email address");
+      errors.push("Please enter a valid Email");
     }
 
     return errors;

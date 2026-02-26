@@ -15,15 +15,15 @@ const getActivityIconSrc = (activityType: string) => {
     case "Harvest":
       return "/images/HARVEST D3.svg";
     case "Nutrient Management":
-      return "/images/Nutrient Management TUBE LEAF TEST D2.svg";
+      return "/images/Nutrient Management TUBE LEAF TEST D3.svg";
     case "Crop Protection":
       return "/images/Crop Protection.svg";
     case "Watering":
-      return "/images/WATERING PLANTS D4.svg";
+      return "/images/WATERING PLANTS D5.svg";
     case "Intercultural":
-      return "/images/INTERCULTURAL D3.svg";
-    case "Training and Pruning":
-      return "/images/INVENTORY D2.svg";
+      return "/images/INTERDCULTURAL D3.svg";
+      case "Training and Pruning":
+        return "/images/output.svg";
     case "Plant Propagation":
       return "/images/PLANT PROPAGATION D2.svg";
     case "Other":
@@ -35,13 +35,13 @@ const getActivityIconSrc = (activityType: string) => {
 
 const InfoField = ({ label, value, icon, activityType }: { label: string; value: any; icon?: any; activityType?: string }) => {
   if (!value) return null;
-  // Consistent icon size for all activity types
-  const iconSize = { width: 20, height: 20 };
   return (
     <div>
       <label className="text-sm font-medium text-gray-500 flex items-center gap-1">
         {activityType && getActivityIconSrc(activityType) ? (
-          <Image src={getActivityIconSrc(activityType)} alt={activityType} {...iconSize} style={{ objectFit: "contain" }} />
+          <span className="inline-flex items-center justify-center" style={{ width: 46, height: 46, flexShrink: 0 }}>
+            <Image src={getActivityIconSrc(activityType)} alt={activityType} width={46} height={46} style={{ objectFit: "contain", width: 46, height: 46 }} />
+          </span>
         ) : icon ? (
           icon && React.createElement(icon, { className: "w-4 h-4" })
         ) : null}
@@ -141,9 +141,9 @@ export default function ActivityDetailPage() {
                   <Image
                     src={getActivityIconSrc(activity.activity_type)}
                     alt={activity.activity_type}
-                    width={48}
-                    height={48}
-                    style={{ objectFit: "contain" }}
+                    width={46}
+                    height={46}
+                    style={{ objectFit: "contain", width: 46, height: 46 }}
                   />
                 ) : null}
               </div>

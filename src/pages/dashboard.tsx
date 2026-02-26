@@ -501,9 +501,7 @@ export default function Dashboard() {
 
             <div className="bg-white rounded-lg border border-cyan-200 p-5 hover:border-cyan-300 transition-colors">
               <div className="flex items-center gap-3 mb-3">
-                <div className="p-2 bg-cyan-50 rounded-lg">
-                  <Image src="/images/WATER TANK D1.svg" alt="Borewell" width={28} height={28} />
-                </div>
+                  <Image src="/images/BOREWELL D1.svg" alt="Borewell" width={28} height={28} />
                 <h4 className="text-sm font-medium text-gray-900">Borewell</h4>
               </div>
               <div className="space-y-2">
@@ -524,14 +522,12 @@ export default function Dashboard() {
 
             <div className="bg-white rounded-lg border border-violet-200 p-5 hover:border-violet-300 transition-colors">
               <div className="flex items-center gap-3 mb-3">
-                <div className="p-2 bg-violet-50 rounded-lg">
                   <Image src="/images/CCTV D1.svg" alt="CCTV" width={28} height={28} />
-                </div>
                 <h4 className="text-sm font-medium text-gray-900">CCTV</h4>
               </div>
               <div className="space-y-2">
                 <div>
-                  <p className="text-xs text-gray-500">Last Maintenance</p>
+                  <p className="text-xs text-gray-500">Last Payment</p>
                   <p className="text-sm font-medium text-gray-700">
                     {formatDateDMY(dashboardData?.maintenance?.cctv?.last_date)}
                   </p>
@@ -547,9 +543,7 @@ export default function Dashboard() {
 
             <div className="bg-white rounded-lg border border-orange-200 p-5 hover:border-orange-300 transition-colors">
               <div className="flex items-center gap-3 mb-3">
-                <div className="p-2 bg-orange-50 rounded-lg">
                   <Image src="/images/ELECTRICITY D1.svg" alt="Electricity" width={28} height={28} />
-                </div>
                 <h4 className="text-sm font-medium text-gray-900">Electricity</h4>
               </div>
               <div className="space-y-2">
@@ -570,9 +564,7 @@ export default function Dashboard() {
 
             <div className="bg-white rounded-lg border border-teal-200 p-5 hover:border-teal-300 transition-colors">
               <div className="flex items-center gap-3 mb-3">
-                <div className="p-2 bg-teal-50 rounded-lg">
-                  <Image src="/images/WATER TANK D1.svg" alt="Water Tank" width={28} height={28} />
-                </div>
+                  <Image src="/images/WATER TANK D2(1).svg" alt="Water Tank" width={28} height={28} />
                 <h4 className="text-sm font-medium text-gray-900">Water Tank</h4>
               </div>
               <div className="space-y-2">

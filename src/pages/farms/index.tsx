@@ -223,7 +223,7 @@ const FarmList = () => {
     },
     {
       key: 'created_at',
-      header: 'Created At',
+      header: 'Created On',
       sortable: true,
       render: (farm) =>
         new Date(farm.created_at).toLocaleDateString('en-GB', {
@@ -237,8 +237,7 @@ const FarmList = () => {
   return (
     <div className="p-2 sm:p-4 md:p-6">
       <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 mb-6">
-        <h1 className="text-2xl md:text-3xl font-bold text-gray-800 flex items-center gap-2 sm:gap-3">
-          <Tractor className="text-green-600 w-6 h-6 sm:w-7 sm:h-7" />
+        <h1 className="text-2xl md:text-3xl font-bold text-gray-800">
           Farm List
         </h1>
         <div className="flex flex-col sm:flex-row gap-2 sm:gap-3">

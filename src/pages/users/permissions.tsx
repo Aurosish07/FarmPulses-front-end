@@ -174,8 +174,7 @@ const RolePermissionsPage = () => {
             <div className="p-4 md:p-6">
                 {/* Header */}
                 <div className="mb-6">
-                    <h1 className="text-2xl md:text-3xl font-bold text-gray-800 flex items-center gap-2 sm:gap-3">
-                        <Shield className="text-green-600 w-6 h-6 sm:w-7 sm:h-7" />
+                    <h1 className="text-2xl md:text-3xl font-bold text-gray-800">
                         Role Management
                     </h1>
                 </div>

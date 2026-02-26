@@ -440,7 +440,7 @@ const Transactions = () => {
           data={filteredTransactions}
           loading={loading}
           emptyMessage={`No ${activeTab} transactions found matching the current filters.`}
-          headerTheme={activeTab === 'income' ? 'green' : 'red'}
+          headerTheme={activeTab === 'income' ? 'green' : 'green'}
           sortField={sortField}
           sortDirection={sortDirection}
           renderActions={(transaction) => (

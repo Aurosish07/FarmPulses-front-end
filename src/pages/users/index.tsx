@@ -141,9 +141,9 @@ const Users = () => {
             )
         },
         {
-            key: 'email',
-            header: 'Email',
-            render: (user) => user.email
+            key: 'user_id',
+            header: 'User ID',
+            render: (user) => user.user_id || "N/A"
         },
         {
             key: 'role',
@@ -173,11 +173,6 @@ const Users = () => {
             render: (user) => user.contact1 || "N/A"
         },
         {
-            key: 'identity_number',
-            header: 'Identity Number',
-            render: (user) => user.identity_number || "N/A"
-        },
-        {
             key: 'date_of_joining',
             header: 'Date of Joining',
             render: (user) => user.date_of_joining ? new Date(user.date_of_joining).toLocaleDateString("en-GB") : "N/A"
@@ -190,8 +185,7 @@ const Users = () => {
                 <ToastContainer position="top-right" autoClose={3000} />
 
                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
-                    <h1 className="text-2xl md:text-3xl font-bold text-gray-800 flex items-center gap-2 sm:gap-3">
-                        <UsersIcon className="text-green-600 w-6 h-6 sm:w-7 sm:h-7" />
+                    <h1 className="text-2xl md:text-3xl font-bold text-gray-800">
                         User List
                     </h1>
                     <div className="flex flex-col sm:flex-row gap-2 sm:gap-3">
